@@ -15,7 +15,7 @@ tags:
 
 这篇是完整记录：环境、45 关的 payload 索引、关键关卡的过程，以及修复清单。所有测试都在本机 `127.0.0.1` 的自建靶场完成，未对任何未授权主机发起请求。
 
-> 说明：完整过程的 49 张截图与 48 页 PDF 归档在本地；本文引用 2 张早期截图作对照。
+> 说明：7 张关键截图已随文上传；完整 49 张截图与 48 页 PDF、results.json 见文末附件。
 
 ---
 
@@ -26,6 +26,8 @@ tags:
 | 通关 | **45/45 PASS** |
 | 覆盖 | 暴力破解、SQL 注入、XSS、CSRF、越权、文件包含、文件上传、目录遍历、信息泄露、SSRF、RCE、反序列化、XXE、URL 跳转、不安全下载 |
 | 证据 | `results.json`（45 条 `ok:true`）+ 49 张编号截图 |
+| 完整 PDF | [pikachu_walkthrough.pdf](/files/pikachu45/pikachu_walkthrough.pdf) |
+| 原始结果 | [results.json](/files/pikachu45/results.json) |
 
 环境：
 
@@ -137,7 +139,7 @@ id=1 union select user(),version() #&submit=查询
 
 `user()` 顶到 username 列，`version()` 顶到 email 列，页面直接回显 `root@localhost` 与 `5.7.26`。
 
-![数字型 SQL 注入](/images/smiley-10b-sqli-union.png)
+![数字型 SQL 注入](/images/pikachu45/06_sqli_id.png)
 
 ### 2.2 宽字节注入：必须发原始 0xDF
 
@@ -157,6 +159,8 @@ payload = b"\xdf' union select user(),version() #"
 username=op2pwn&password=123456&sex=male&phonenum=1&email=p@b.c&address=x&submit=1
 ```
 
+![垂直越权新增用户](/images/pikachu45/31_op2.png)
+
 ### 2.4 图片马 + 文件包含
 
 `getimagesize.php` 同时校验扩展名、MIME 和 `getimagesize()`，但校验通过后仍按原名存进 `uploads/YYYY/MM/DD/`。用 1x1 PNG 字节加 PHP 代码组成 `poly.png` 上传，再用 LFI 包含：
@@ -164,6 +168,8 @@ username=op2pwn&password=123456&sex=male&phonenum=1&email=p@b.c&address=x&submit
 ```text
 /vul/fileinclude/fi_local.php?filename=../../unsafeupload/uploads/2026/11/22/<rand>.png&submit=1
 ```
+
+![图片马上传与包含执行](/images/pikachu45/50_upload_poly_rce.png)
 
 ### 2.5 XXE：外部实体直接读文件
 
@@ -175,9 +181,13 @@ username=op2pwn&password=123456&sex=male&phonenum=1&email=p@b.c&address=x&submit
 
 `simplexml_load_string($xml,'SimpleXMLElement',LIBXML_NOENT)` 解析后，win.ini 全文回显。
 
+![XXE 读取 win.ini](/images/pikachu45/44_xxe.png)
+
 ### 2.6 盲打：payload 在管理员后台执行
 
 `xss_blind.php` 入库前做了 SQL 转义，但 `admin.php` 输出时没有 HTML 编码。提交带 `onerror` 的留言后，管理员一打开后台就触发。
+
+![盲打 payload 在后台执行](/images/pikachu45/26_xss_blind.png)
 
 ### 2.7 RCE：ping 参数拼接
 
@@ -188,6 +198,8 @@ ipaddress=127.0.0.1 & whoami&submit=1
 
 页面 `<pre>` 里 ping 结果之后出现 `xiedaxian`。中文因 GBK 显示乱码，但命令回显可读。
 
+![ping 命令拼接回显 whoami](/images/pikachu45/41_rce_ping.png)
+
 ### 2.8 任意文件下载：三级目录穿越
 
 ```text
@@ -197,6 +209,8 @@ GET /vul/unsafedownload/execdownload.php?filename=../../../inc/config.inc.php
 从 `vul/unsafedownload/download/` 往上三级回到 `pikachu/`，拿到 693 字节的数据库配置源码。
 
 ---
+
+![任意文件下载读取 config](/images/pikachu45/46_download.png)
 
 ### 2.9 反射型 XSS：输入被当成 HTML
 
@@ -224,8 +238,8 @@ GET /vul/unsafedownload/execdownload.php?filename=../../../inc/config.inc.php
 ## 4. 附：脚本与证据
 
 - 自动化脚本：`pikachu_exploit.py`（45 个用例，逐个打印 PASS/FAIL）
-- 原始结果：`results.json`（45 条 `ok:true`，控制台按 UTF-8 读取）
-- 完整 PDF：48 页，含 45 关详细步骤与 49 张截图（本地归档）
+- 原始结果：[results.json](/files/pikachu45/results.json)（45 条 `ok:true`）
+- 完整 PDF：[pikachu_walkthrough.pdf](/files/pikachu45/pikachu_walkthrough.pdf)（48 页，含 49 张截图）
 - 早期三关记录：[笑脸漏洞与 Pikachu 靶场通关](/2026/11/08/vsftpd-smiley-poc-pikachu/)
 
 三关到 45 关，最大的感受不是 payload 变多，而是**每一关都要能说清：输入从哪来、进了什么上下文、为什么这一行代码错了**。
