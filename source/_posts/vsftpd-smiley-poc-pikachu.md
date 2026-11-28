@@ -337,7 +337,9 @@ docker run -d --name pikachu -p 8080:80 <pikachu 镜像名>
 | 敏感信息泄露 | 注释 / 备份文件 | 看源码注释、试 `www.zip`、`.git` |
 | URL 跳转 | `header("Location: $url")` | `?url=http://evil.com` |
 
-### 6.1 这次真正打通的三关
+### 6.1 当时真正打通的三关（后续已补齐 45/45）
+
+> 更新（2026-11-28）：后来又补齐了其余关卡，45 个用例全部 PASS。完整记录见 [Pikachu 靶场 45 关全量通关记录](/2026/11/28/pikachu-45-walkthrough/)。下面的三关过程保留作对照。
 
 **① SQL 注入（字符型）—— 一个 `or 1=1` 把整张表拉出来**
 
