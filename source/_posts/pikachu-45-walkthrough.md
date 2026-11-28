@@ -15,7 +15,7 @@ tags:
 
 这篇是完整记录：环境、45 关的 payload 索引、关键关卡的过程，以及修复清单。所有测试都在本机 `127.0.0.1` 的自建靶场完成，未对任何未授权主机发起请求。
 
-> 说明：完整过程的 49 张截图与 48 页 PDF 归档在本地；本文只引用早期 3 关的 3 张截图作为对照。
+> 说明：完整过程的 49 张截图与 48 页 PDF 归档在本地；本文引用 2 张早期截图作对照。
 
 ---
 
@@ -195,6 +195,14 @@ GET /vul/unsafedownload/execdownload.php?filename=../../../inc/config.inc.php
 ```
 
 从 `vul/unsafedownload/download/` 往上三级回到 `pikachu/`，拿到 693 字节的数据库配置源码。
+
+---
+
+### 2.9 反射型 XSS：输入被当成 HTML
+
+`xss_reflected_get.php` 把 `message` 直接拼进 `<p class='notice'>who is {message}...</p>`，没有做 HTML 编码。payload 用 `document.body.insertAdjacentHTML` 在页面顶部画一条红条，证明脚本确实执行：
+
+![反射型 XSS](/images/smiley-10c-xss.png)
 
 ---
 
