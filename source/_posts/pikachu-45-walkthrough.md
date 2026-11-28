@@ -15,7 +15,7 @@ tags:
 
 这篇是完整记录：环境、45 关的 payload 索引、关键关卡的过程，以及修复清单。所有测试都在本机 `127.0.0.1` 的自建靶场完成，未对任何未授权主机发起请求。
 
-> 说明：7 张关键截图已随文上传；完整 49 张截图与 48 页 PDF、results.json 见文末附件。
+> 说明：全部 49 张截图已上传到仓库，本文引用其中 7 张关键截图；48 页 PDF 与 results.json 见文末附件。
 
 ---
 
@@ -240,6 +240,7 @@ GET /vul/unsafedownload/execdownload.php?filename=../../../inc/config.inc.php
 - 自动化脚本：`pikachu_exploit.py`（45 个用例，逐个打印 PASS/FAIL）
 - 原始结果：[results.json](/files/pikachu45/results.json)（45 条 `ok:true`）
 - 完整 PDF：[pikachu_walkthrough.pdf](/files/pikachu45/pikachu_walkthrough.pdf)（48 页，含 49 张截图）
+- 全部截图：[source/images/pikachu45](https://github.com/xiedaxian/xiedaxian.github.io/tree/main/source/images/pikachu45)（49 张）
 - 早期三关记录：[笑脸漏洞与 Pikachu 靶场通关](/2026/11/08/vsftpd-smiley-poc-pikachu/)
 
 三关到 45 关，最大的感受不是 payload 变多，而是**每一关都要能说清：输入从哪来、进了什么上下文、为什么这一行代码错了**。
