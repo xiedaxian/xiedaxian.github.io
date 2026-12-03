@@ -99,7 +99,7 @@ set ExitOnSession false
 run -j
 ```
 
-被控端执行后，`sessions -l` 里会出现一条会话，`sessions -i 1` 进去就是控制台：
+被控端执行后，`sessions -l` 里会出现一条会话，`sessions -i 1` 进去就是控制台（以下为课堂环境示例回显，字段含义与真实一致）：
 
 ```text
 meterpreter > sysinfo
@@ -132,7 +132,7 @@ meterpreter > ipconfig
 
 ### 2.1 提交与等待
 
-把刚才生成的 `agent.exe` 上传到 <https://s.threatbook.com>，等 1～3 分钟出报告。沙箱做的事情可以概括成"三看"：
+把刚才生成的 `agent.exe` 上传到 <https://s.threatbook.com>，等 1～3 分钟出报告。本节讲的是**报告结构与判读方法**（沙箱结果因人而异，不贴具体报告截图）。沙箱做的事情可以概括成"三看"：
 
 | 维度 | 看什么 | 结论价值 |
 | --- | --- | --- |
