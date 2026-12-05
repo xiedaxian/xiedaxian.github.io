@@ -1,0 +1,47 @@
+<%
+  var posts = page.posts.toArray();
+  var groups = zine_year_groups(posts);
+  var heading = '归档';
+  if (page.year) {
+    heading = String(page.year) + (page.month ? '.' + String(page.month).padStart(2, '0') : '') + ' 归档';
+  }
+  var total = site.posts.length;
+%>
+
+<header class="wrap page-hero">
+  <p class="kicker">ARCHIVE / 时间索引</p>
+  <h1><%- heading %></h1>
+  <div class="page-hero-foot">
+    <p class="page-lede">按时间倒序排列。共 <b><%- total %></b> 篇手记，<b><%- site.tags.length %></b> 个标签。</p>
+    <div class="page-hero-mark" aria-hidden="true"><%- String(groups.length).padStart(2, '0') %><span>YEARS</span></div>
+  </div>
+</header>
+
+<div class="wrap archive-list">
+  <% groups.forEach(function (group) { %>
+  <section class="year-block">
+    <div class="year-head">
+      <h2><%- group.year %></h2>
+      <span class="year-count"><%- String(group.posts.length).padStart(2, '0') %> POSTS</span>
+    </div>
+    <div class="ledger-list">
+      <% group.posts.forEach(function (post, i) { %>
+      <a class="row" href="<%- url_for(post.path) %>">
+        <span class="row-no"><%- zine_ord(i + 1) %></span>
+        <time class="row-date" datetime="<%- post.date.toISOString() %>"><%- date(post.date, 'MM.DD') %></time>
+        <span class="row-cat"><%- zine_cat(post) %></span>
+        <span class="row-title"><%- post.title %></span>
+        <span class="row-read"><%- zine_reading(post) %> MIN</span>
+        <span class="row-go" aria-hidden="true">↗</span>
+      </a>
+      <% }); %>
+    </div>
+  </section>
+  <% }); %>
+</div>
+
+<% if (page.total > 1) { %>
+<nav class="wrap pagination" aria-label="分页">
+  <%- paginator({ prev_text: '← 新一点', next_text: '旧一点 →' }) %>
+</nav>
+<% } %>

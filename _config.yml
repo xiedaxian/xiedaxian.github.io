@@ -3,10 +3,10 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 我的博客
-subtitle: 记录学习与生活
-description: 一个基于 Hexo + GitHub Pages 的个人博客
-keywords:
+title: 别压力别狗叫
+subtitle: 安全研究手记
+description: 课程实验、靶场复现与安全笔记。所有实测都来自本机环境——能复现，才值得记下来。
+keywords: 安全研究, 渗透测试, CTF, 靶场复现, 别压力别狗叫
 author: 别压力别狗叫
 language: zh-CN
 timezone: Asia/Shanghai
@@ -46,7 +46,7 @@ relative_link: false
 future: true
 syntax_highlighter: highlight.js
 highlight:
-  line_number: true
+  line_number: false
   auto_detect: false
   tab_replace: ''
   wrap: true
@@ -97,7 +97,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: landscape
+theme: zine
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment

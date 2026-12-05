@@ -1,0 +1,39 @@
+<%
+  var currentKey = zine_menu_key(page);
+  var menuKeys = { '手记': 'notes', '归档': 'archive', '分类': 'categories', '标签': 'tags', '关于': 'about' };
+  var menu = theme.menu || {};
+%>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="<%- url_for('/') %>" aria-label="<%= theme.handle %> 首页">
+      <span class="brand-seal" aria-hidden="true"><%- theme.seal %></span>
+      <span class="brand-text">
+        <strong><%- theme.handle %></strong>
+        <small>FIELD NOTES / <%- theme.role %></small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <% Object.keys(menu).forEach(function (label) { var href = menu[label]; var key = menuKeys[label] || 'notes'; %>
+      <a class="nav-link<%= currentKey === key ? ' on' : '' %>" href="<%- url_for(href) %>"<%= currentKey === key ? ' aria-current="page"' : '' %>><%= label %></a>
+      <% }); %>
+    </nav>
+
+    <div class="tools">
+      <button class="tool" type="button" data-search-open aria-label="站内搜索" title="搜索（Ctrl + K）">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.2 4.2"></path></svg>
+      </button>
+      <button class="tool tool-theme" type="button" data-theme-toggle aria-label="切换明暗主题" title="切换明暗主题">
+        <span data-theme-label>夜</span>
+      </button>
+      <button class="tool tool-menu" type="button" data-nav-open aria-label="打开菜单" aria-controls="mobile-nav" aria-expanded="false">
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <span class="issue issue-head" aria-hidden="true">VOL.01 / <%- zine_year() %></span>
+  </div>
+  <% if (is_post()) { %>
+  <div class="read-progress" data-progress aria-hidden="true"><span></span></div>
+  <% } %>
+</header>

@@ -1,0 +1,17 @@
+<section class="wrap notfound">
+  <div class="nf-copy">
+    <p class="kicker">ERROR / 404</p>
+    <h1>这页<em>没归档</em>。</h1>
+    <p class="nf-lede">可能是链接过期了，也可能是我还没写。回到首页，从手记里翻翻看。</p>
+    <div class="nf-actions">
+      <a class="btn btn-ink" href="<%- url_for('/') %>">回首页 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="<%- url_for('/archives/') %>">看归档</a>
+    </div>
+    <p class="nf-search"><button type="button" data-search-open>或者按 Ctrl K 搜一下</button></p>
+  </div>
+  <div class="nf-card" aria-hidden="true">
+    <span class="nf-no">404</span>
+    <span class="nf-seal"><%- theme.seal %></span>
+    <span class="nf-note">PAGE NOT FOUND<br>TRY THE ARCHIVE</span>
+  </div>
+</section>

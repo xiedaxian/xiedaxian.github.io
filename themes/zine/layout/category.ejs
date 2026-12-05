@@ -1,0 +1,32 @@
+<%
+  var posts = page.posts.toArray();
+%>
+<header class="wrap page-hero">
+  <p class="kicker">CATEGORY / 分类</p>
+  <h1><%- page.category %></h1>
+  <div class="page-hero-foot">
+    <p class="page-lede">这个分类下共有 <b><%- posts.length %></b> 篇手记。</p>
+    <a class="page-hero-link" href="<%- url_for('/categories/') %>">全部分类 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="ledger-list">
+    <% posts.forEach(function (post, i) { %>
+    <a class="row" href="<%- url_for(post.path) %>">
+      <span class="row-no"><%- zine_ord(i + 1) %></span>
+      <time class="row-date" datetime="<%- post.date.toISOString() %>"><%- date(post.date, 'YYYY.MM.DD') %></time>
+      <span class="row-cat"><%- zine_cat(post) %></span>
+      <span class="row-title"><%- post.title %></span>
+      <span class="row-read"><%- zine_reading(post) %> MIN</span>
+      <span class="row-go" aria-hidden="true">↗</span>
+    </a>
+    <% }); %>
+  </div>
+</section>
+
+<% if (page.total > 1) { %>
+<nav class="wrap pagination" aria-label="分页">
+  <%- paginator({ prev_text: '← 新一点', next_text: '旧一点 →' }) %>
+</nav>
+<% } %>

@@ -1,0 +1,42 @@
+<%
+  var menu = theme.menu || {};
+  var year = zine_year();
+  var startYear = theme.start_year || year;
+%>
+<footer class="site-footer">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <div class="foot-brandline">
+        <span class="foot-seal" aria-hidden="true"><%- theme.seal %></span>
+        <div>
+          <h2><%- theme.handle %></h2>
+          <p class="foot-role">FIELD NOTES / <%- theme.role %> · <%- theme.location %></p>
+        </div>
+      </div>
+      <p class="foot-note"><%- theme.footer.note %></p>
+    </div>
+
+    <div class="foot-col">
+      <p class="foot-label">INDEX / 索引</p>
+      <% Object.keys(menu).forEach(function (label) { %>
+      <a href="<%- url_for(menu[label]) %>"><%= label %></a>
+      <% }); %>
+    </div>
+
+    <div class="foot-col">
+      <p class="foot-label">ELSEWHERE / 别处</p>
+      <% (theme.about && theme.about.elsewhere ? theme.about.elsewhere : []).forEach(function (item) { %>
+      <a href="<%- url_for(item.url) %>"<%= /^https?:/.test(item.url) ? ' target="_blank" rel="noopener"' : '' %>><%= item.label %> <span aria-hidden="true">↗</span></a>
+      <% }); %>
+      <a href="<%- url_for('/tags/') %>">标签索引 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span>© <%- startYear === year ? year : startYear + '–' + year %> <%- theme.handle %></span>
+    <span>HEXO × GITHUB PAGES · 本地实验环境</span>
+    <a href="#main" data-top>回到顶部 ↑</a>
+  </div>
+
+  <div class="foot-mark" aria-hidden="true">FIELD NOTES</div>
+</footer>

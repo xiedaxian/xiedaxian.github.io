@@ -1,0 +1,52 @@
+# =========================================================
+#  Zine · 杂志拼贴风 Hexo 主题
+#  所有文案都可以在这里改，不需要动布局文件
+# =========================================================
+
+version: 1.0.0
+
+# 品牌
+seal: 谢
+handle: 别压力别狗叫
+role: 安全研究手记
+location: SHANGHAI, CN
+start_year: 2026
+github: https://github.com/xiedaxian
+
+# 首页大标题（支持 HTML）
+hero:
+  hand: 一个安全研究生的实验手记
+  title: 把踩过的坑，<br>写成下次<span class="hl">能查</span>的档案。
+  lede: 课程实验、靶场复现与安全笔记。所有“实测”都来自本机环境——能复现，才值得记下来。
+  cta: 阅读手记
+
+# 导航（key 是显示文字，value 是链接）
+menu:
+  手记: /
+  归档: /archives/
+  分类: /categories/
+  标签: /tags/
+  关于: /about/
+
+# 关于页
+about:
+  kicker: ABOUT / 关于
+  title: 这里是一份实验档案。
+  lead: 记录课程实验、靶场复现、流量分析与安全笔记。尽量写清环境、步骤与结果，让下一次遇到同类问题时，能直接翻到答案。
+  body: |
+    我是一名在读研究生，方向是网络安全。这个博客不是教程站，更像一叠随手可查的实验记录：能跑通的命令、复现过的漏洞、看懂的流量，以及踩过的坑。
+
+    写下来的标准只有两条：自己能复现；别人照着能看懂。做不到就先不写。
+  principles:
+    - 能复现，才值得记录
+    - 先跑通，再解释
+    - 结论后面要跟证据
+  elsewhere:
+    - label: GitHub
+      url: https://github.com/xiedaxian
+    - label: 全部归档
+      url: /archives/
+
+# 页脚
+footer:
+  note: 本站由 Hexo 生成，文章与截图均来自本机实验环境。转载请注明出处。

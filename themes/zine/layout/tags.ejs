@@ -1,0 +1,26 @@
+<%
+  var tags = site.tags.toArray().sort(function (a, b) { return b.posts.length - a.posts.length; });
+  var max = tags.length ? tags[0].posts.length : 1;
+  var palette = ['c1', 'c2', 'c4', 'c3'];
+%>
+
+<header class="wrap page-hero">
+  <p class="kicker">INDEX / 标签</p>
+  <h1>标签云<span class="cursor" aria-hidden="true"></span></h1>
+  <div class="page-hero-foot">
+    <p class="page-lede">一共 <b><%- tags.length %></b> 个标签。点击任意一个，查看同一主题下的全部手记。</p>
+    <div class="page-hero-mark" aria-hidden="true"><%- String(tags.length).padStart(2, '0') %><span>TAGS</span></div>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="tag-grid">
+    <% tags.forEach(function (tag, i) { %>
+    <a class="tag-card <%= palette[i % palette.length] %>" href="<%- url_for(tag.path) %>">
+      <span class="tag-no">T.<%- String(i + 1).padStart(2, '0') %></span>
+      <span class="tag-name">#<%- tag.name %></span>
+      <span class="tag-count"><%- String(tag.posts.length).padStart(2, '0') %> NOTES <span aria-hidden="true">↗</span></span>
+    </a>
+    <% }); %>
+  </div>
+</section>

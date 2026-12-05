@@ -1,0 +1,54 @@
+<%
+  var about = theme.about;
+  var paragraphs = String(about.body || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); });
+%>
+
+<header class="wrap about-hero">
+  <p class="kicker"><%- about.kicker %></p>
+  <h1><%- about.title %></h1>
+  <div class="about-hero-grid">
+    <p class="about-lead"><%- about.lead %></p>
+    <div class="about-seal" aria-hidden="true">
+      <span class="seal-big"><%- theme.seal %></span>
+      <span class="seal-note">EST. <%- theme.start_year %> / <%- theme.location %></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap about-grid">
+  <div class="sheet about-sheet">
+    <div class="post-body about-body">
+      <% paragraphs.forEach(function (p) { %><p><%- p %></p><% }); %>
+      <%- page.content %>
+      <div class="about-sign">
+        <span><%- theme.handle %></span>
+        <span><%- theme.role %></span>
+      </div>
+    </div>
+  </div>
+
+  <aside class="about-aside">
+    <section class="about-block">
+      <p class="toc-label">HOW I WRITE / 写作原则</p>
+      <ol class="principles">
+        <% (about.principles || []).forEach(function (item, i) { %>
+        <li><span class="p-no"><%- String(i + 1).padStart(2, '0') %></span><%- item %></li>
+        <% }); %>
+      </ol>
+    </section>
+
+    <section class="about-block">
+      <p class="toc-label">ELSEWHERE / 别处</p>
+      <ul class="about-links">
+        <% (about.elsewhere || []).forEach(function (item) { %>
+        <li><a href="<%- url_for(item.url) %>"><%- item.label %> <span aria-hidden="true">↗</span></a></li>
+        <% }); %>
+      </ul>
+    </section>
+
+    <a class="about-cta" href="<%- url_for('/archives/') %>">
+      <span>从第一篇开始翻</span>
+      <b aria-hidden="true">→</b>
+    </a>
+  </aside>
+</div>

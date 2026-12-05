@@ -1,0 +1,116 @@
+<%
+  var tocHtml = toc(page.content, { list_number: false, max_depth: 3 });
+  var tags = page.tags.toArray();
+  var lede = page.description ? zine_lede(page, 96) : '';
+  var words = zine_words(page);
+  var reading = zine_reading(page);
+  var postTags = tags.map(function (t) { return t.name; });
+  var related = site.posts.toArray().filter(function (p) {
+    if (p._id === page._id) return false;
+    var names = p.tags.toArray().map(function (t) { return t.name; });
+    return names.some(function (n) { return postTags.indexOf(n) > -1; });
+  }).slice(0, 3);
+  if (!related.length) {
+    related = site.posts.toArray().filter(function (p) { return p._id !== page._id; }).slice(0, 3);
+  }
+%>
+
+<article class="post">
+  <header class="wrap post-hero">
+    <p class="kicker">
+      <span class="kicker-cat"><%- zine_cat(page) %></span>
+      <span class="kicker-dot">/</span>
+      <time datetime="<%- page.date.toISOString() %>"><%- date(page.date, 'YYYY.MM.DD') %></time>
+      <span class="kicker-dot">/</span>
+      <span><%- reading %> MIN READ</span>
+    </p>
+
+    <h1 class="post-title"><%- page.title %></h1>
+
+    <% if (lede) { %>
+    <p class="post-lede"><%- lede %></p>
+    <% } %>
+
+    <div class="post-meta">
+      <span class="meta-label">FILED UNDER</span>
+      <div class="post-tags">
+        <% tags.forEach(function (tag) { %>
+        <a href="<%- url_for(tag.path) %>">#<%- tag.name %></a>
+        <% }); %>
+      </div>
+      <span class="post-words"><%- words %> 字 · <%- reading %> 分钟</span>
+    </div>
+
+    <% if (tocHtml) { %>
+    <details class="toc-mobile">
+      <summary>本页目录 <span aria-hidden="true">↓</span></summary>
+      <div class="toc-body"><%- tocHtml %></div>
+    </details>
+    <% } %>
+  </header>
+
+  <div class="wrap post-grid">
+    <div class="sheet post-sheet">
+      <div class="post-body">
+        <%- page.content %>
+      </div>
+
+      <div class="post-end">
+        <span class="end-seal" aria-hidden="true">完</span>
+        <div>
+          <p>最后更新于 <time datetime="<%- (page.updated || page.date).toISOString() %>"><%- date(page.updated || page.date, 'YYYY.MM.DD') %></time></p>
+          <p class="end-note">本文来自本机实验环境，转载请注明出处。</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="post-aside">
+      <% if (tocHtml) { %>
+      <div class="toc">
+        <p class="toc-label">ON THIS PAGE / 目录</p>
+        <div class="toc-body"><%- tocHtml %></div>
+      </div>
+      <% } else { %>
+      <div class="toc toc-empty">
+        <p class="toc-label">ON THIS PAGE / 目录</p>
+        <p class="toc-note">这篇没有小标题，直接读吧。</p>
+      </div>
+      <% } %>
+      <a class="back-top" href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
+    </aside>
+  </div>
+
+  <nav class="wrap post-nav" aria-label="上一篇 / 下一篇">
+    <% if (page.prev) { %>
+    <a class="post-nav-card" href="<%- url_for(page.prev.path) %>">
+      <span class="pn-label">← 上一篇</span>
+      <strong><%- page.prev.title %></strong>
+    </a>
+    <% } else { %><span class="post-nav-card is-empty"><span class="pn-label">← 上一篇</span><strong>已经是最新一篇</strong></span><% } %>
+    <% if (page.next) { %>
+    <a class="post-nav-card post-nav-card--next" href="<%- url_for(page.next.path) %>">
+      <span class="pn-label">下一篇 →</span>
+      <strong><%- page.next.title %></strong>
+    </a>
+    <% } else { %><span class="post-nav-card post-nav-card--next is-empty"><span class="pn-label">下一篇 →</span><strong>到底了</strong></span><% } %>
+  </nav>
+
+  <% if (related.length) { %>
+  <section class="wrap related">
+    <div class="sec-head">
+      <h2><span class="sq" aria-hidden="true"></span>相关手记</h2>
+      <span class="sec-meta">KEEP READING / <%- String(related.length).padStart(2, '0') %></span>
+    </div>
+    <div class="related-grid">
+      <% related.forEach(function (post, i) { %>
+      <a class="rel-card" href="<%- url_for(post.path) %>">
+        <span class="rel-no"><%- zine_ord(i + 1) %></span>
+        <span class="rel-cat"><%- zine_cat(post) %></span>
+        <h3><%- post.title %></h3>
+        <span class="rel-meta"><%- date(post.date, 'YYYY.MM.DD') %> · <%- zine_reading(post) %> MIN</span>
+      </a>
+      <% }); %>
+    </div>
+  </section>
+  <% } %>
+</article>

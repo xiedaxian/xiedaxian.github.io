@@ -1,0 +1,13 @@
+<header class="wrap page-hero">
+  <p class="kicker">PAGE / <%- (page.title || '页面').toUpperCase() %></p>
+  <h1><%- page.title || '页面' %></h1>
+  <% if (page.description) { %><p class="page-lede"><%- page.description %></p><% } %>
+</header>
+
+<div class="wrap page-body-wrap">
+  <div class="sheet page-sheet">
+    <div class="post-body">
+      <%- page.content %>
+    </div>
+  </div>
+</div>

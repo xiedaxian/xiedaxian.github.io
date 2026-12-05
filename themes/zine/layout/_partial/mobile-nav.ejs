@@ -1,0 +1,27 @@
+<%
+  var menu = theme.menu || {};
+  var menuKeys = { '手记': 'notes', '归档': 'archive', '分类': 'categories', '标签': 'tags', '关于': 'about' };
+  var currentKey = zine_menu_key(page);
+%>
+<div class="mobile-nav mnav" id="mobile-nav" data-mobile-nav aria-hidden="true">
+  <div class="mnav-head">
+    <span class="mnav-brand"><%- theme.handle %></span>
+    <button class="mnav-close" type="button" data-nav-close aria-label="关闭菜单">关闭 ESC</button>
+  </div>
+
+  <nav class="mnav-links" aria-label="移动端导航">
+    <% Object.keys(menu).forEach(function (label, i) { var key = menuKeys[label] || 'notes'; %>
+    <a href="<%- url_for(menu[label]) %>" class="<%= currentKey === key ? 'on' : '' %>">
+      <em><%= String(i + 1).padStart(2, '0') %></em>
+      <span><%= label %></span>
+      <b aria-hidden="true">↗</b>
+    </a>
+    <% }); %>
+  </nav>
+
+  <div class="mnav-foot">
+    <p>FIELD NOTES / <%- theme.role %></p>
+    <p><%- theme.location %> · SINCE <%- theme.start_year %></p>
+    <a href="<%- url_for('/about/') %>">关于这份档案 →</a>
+  </div>
+</div>

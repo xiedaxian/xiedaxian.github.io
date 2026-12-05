@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js" data-root="<%- config.root %>">
+<head>
+  <%- partial('_partial/head') %>
+</head>
+<body class="layout-<%= page.layout || (is_home() ? 'index' : 'page') %>">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <%- partial('_partial/header') %>
+
+  <main id="main">
+    <%- body %>
+  </main>
+
+  <%- partial('_partial/footer') %>
+  <%- partial('_partial/mobile-nav') %>
+  <%- partial('_partial/search') %>
+
+  <script src="<%- url_for('js/main.js') %>?v=<%- theme.version %>" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<%
+  var cats = site.categories.toArray().sort(function (a, b) { return b.posts.length - a.posts.length; });
+  var palette = ['c1', 'c2', 'c3', 'c4'];
+%>
+
+<header class="wrap page-hero">
+  <p class="kicker">INDEX / 分类</p>
+  <h1>按文件夹翻<span class="hl">档案</span></h1>
+  <div class="page-hero-foot">
+    <p class="page-lede">课程实验、靶场复现、安全笔记，各自归档。共 <b><%- cats.length %></b> 个分类。</p>
+    <a class="page-hero-link" href="<%- url_for('/archives/') %>">按时间看 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="cat-grid">
+    <% cats.forEach(function (cat, i) { %>
+    <a class="cat-card <%= palette[i % palette.length] %>" href="<%- url_for(cat.path) %>">
+      <div class="cat-top">
+        <span class="cat-no"><%- String(i + 1).padStart(2, '0') %></span>
+        <span class="cat-count"><%- String(cat.posts.length).padStart(2, '0') %> POSTS</span>
+      </div>
+      <h2><%- cat.name %></h2>
+      <ul>
+        <% cat.posts.limit(3).each(function (post) { %>
+        <li><%- post.title %></li>
+        <% }); %>
+      </ul>
+      <span class="cat-go">翻这个文件夹 <span aria-hidden="true">↗</span></span>
+    </a>
+    <% }); %>
+  </div>
+</section>

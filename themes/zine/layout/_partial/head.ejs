@@ -1,0 +1,83 @@
+<%
+  var siteTitle = config.title || '别压力别狗叫';
+  var subtitle = config.subtitle || '';
+  var heading = '';
+  if (is_home()) {
+    heading = siteTitle + (subtitle ? ' · ' + subtitle : '');
+  } else if (is_post()) {
+    heading = page.title + ' · ' + siteTitle;
+  } else if (is_archive()) {
+    heading = (page.title ? page.title + ' · ' : '归档 · ') + siteTitle;
+  } else if (is_tag()) {
+    heading = '标签 ' + page.tag + ' · ' + siteTitle;
+  } else if (is_category()) {
+    heading = '分类 ' + page.category + ' · ' + siteTitle;
+  } else if (page.title) {
+    heading = page.title + ' · ' + siteTitle;
+  } else {
+    heading = siteTitle;
+  }
+
+  var description = page.description || page.excerpt || config.description || subtitle;
+  description = zine_plain(description).slice(0, 150);
+  var canonical = full_url_for(page.path || '/');
+  var ogType = is_post() ? 'article' : 'website';
+  var ogImage = url_for('/favicon.svg');
+%>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title><%= heading %></title>
+<meta name="description" content="<%= description %>">
+<meta name="author" content="<%= config.author || theme.handle %>">
+<meta name="theme-color" content="#f2e9d7">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="<%= canonical %>">
+<link rel="icon" href="<%- url_for('/favicon.svg') %>" type="image/svg+xml">
+
+<meta property="og:type" content="<%= ogType %>">
+<meta property="og:title" content="<%= heading %>">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:site_name" content="<%= siteTitle %>">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="<%= ogImage %>">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="<%= heading %>">
+<meta name="twitter:description" content="<%= description %>">
+<% if (is_post()) { %>
+<meta property="article:published_time" content="<%- page.date.toISOString() %>">
+<meta property="article:modified_time" content="<%- (page.updated || page.date).toISOString() %>">
+<% (page.categories && page.categories.toArray ? page.categories.toArray() : []).forEach(function (cat) { %>
+<meta property="article:section" content="<%= cat.name %>">
+<% }); %>
+<% (page.tags && page.tags.toArray ? page.tags.toArray() : []).forEach(function (tag) { %>
+<meta property="article:tag" content="<%= tag.name %>">
+<% }); %>
+<script type="application/ld+json">
+<%- JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: page.title,
+  description: description,
+  datePublished: page.date.toISOString(),
+  dateModified: (page.updated || page.date).toISOString(),
+  author: { '@type': 'Person', name: config.author || theme.handle },
+  publisher: { '@type': 'Organization', name: siteTitle },
+  mainEntityOfPage: canonical,
+  keywords: (page.tags && page.tags.toArray ? page.tags.toArray() : []).map(function (t) { return t.name; }).join(', ')
+}) %>
+</script>
+<% } %>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('zine-theme');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var mode = saved || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', mode);
+  } catch (e) {}
+  document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+})();
+</script>
+<link rel="stylesheet" href="<%- url_for('css/main.css') %>?v=<%- theme.version %>">
